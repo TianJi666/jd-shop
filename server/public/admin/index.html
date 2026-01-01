@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>暨南商城后台管理</title>
+    <!-- Element UI CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/element-ui/lib/theme-chalk/index.css">
+    <style>
+        body { margin: 0; padding: 0; background-color: #f0f2f5; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        .header { background-color: #fff; box-shadow: 0 1px 4px rgba(0,21,41,.08); padding: 0 20px; display: flex; justify-content: space-between; align-items: center; height: 60px; }
+        .logo { font-size: 20px; font-weight: bold; color: #fa2c19; text-decoration: none; display: flex; align-items: center; }
+        .main-container { padding: 20px; max-width: 1200px; margin: 0 auto; }
+        .card-box { background: #fff; padding: 20px; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); min-height: 500px; }
+        .action-bar { margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .shop-logo { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+        .goods-thumb { width: 60px; height: 60px; object-fit: cover; border-radius: 4px; }
+        .el-menu-demo { border-bottom: none !important; }
+        .user-dropdown { cursor: pointer; color: #606266; }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="header">
+            <div class="logo">
+                <i class="el-icon-s-shop" style="margin-right: 8px;"></i> 暨南商城后台
+            </div>
+            <el-menu :default-active="activeIndex" mode="horizontal" @select="handleSelect" class="el-menu-demo">
+                <el-menu-item index="shops">店铺管理</el-menu-item>
+                <el-menu-item index="users">用户管理</el-menu-item>
+                <el-menu-item index="refunds">售后管理</el-menu-item>
+            </el-menu>
+            <el-dropdown @command="handleCommand">
+                <span class="user-dropdown">
+                    管理员 <i class="el-icon-arrow-down el-icon--right"></i>
+                </span>
+                <el-dropdown-menu slot="dropdown">
+                    <el-dropdown-item command="logout">退出登录</el-dropdown-item>
+                </el-dropdown-menu>
+            </el-dropdown>
+        </div>
+
+        <div class="main-container">
+            <!-- 店铺列表视图 -->
+            <div v-if="currentView === 'shops'" class="card-box">
+                <div class="action-bar">
+                    <div style="font-size: 18px; font-weight: bold;">店铺列表</div>
+                    <div>
+                        <el-input v-model="searchQuery" placeholder="搜索店铺..." prefix-icon="el-icon-search" style="width: 200px; margin-right: 10px;" size="small"></el-input>
+                        <el-button type="primary" icon="el-icon-plus" size="small" @click="openShopModal(null)">添加店铺</el-button>
+                    </div>
+                </div>
+
+                <el-table :data="filteredShops" style="width: 100%" v-loading="loading">
+                    <el-table-column prop="id" label="ID" width="80"></el-table-column>
+                    <el-table-column label="Logo" width="100">
+                        <template slot-scope="scope">
+                            <img :src="scope.row.logo || 'https://img.yzcdn.cn/vant/cat.jpeg'" class="shop-logo">
+                        </template>
+                    </el-table-column>
+                    <el-table-column prop="name" label="店铺名称" width="200"></el-table-column>
+                    <el-table-column prop="desc" label="描述"></el-table-column>
+                    <el-table-column label="操作" width="250" align="right">
+                        <template slot-scope="scope">
+                            <el-button size="mini" type="primary" plain @click="enterShop(scope.row)">商品管理</el-button>
+                            <el-button size="mini" type="text" @click="openShopModal(scope.row)">编辑</el-button>
+                            <el-button size="mini" type="text" style="color: #f56c6c;" @click="deleteShop(scope.row)">删除</el-button>
+                        </template>
+                    </el-table-column>
+                </el-table>
+            </div>
+
+            <!-- 用户列表视图 -->
+            <div v-if="currentView === 'users'" class="card-box">
+                <div class="action-bar">
+                    <div style="font-size: 18px; font-weight: bold;">用户列表</div>
+                </div>
+                <el-table :data="users" style="width: 100%" v-loading="loading">
+                    <el-table-column prop="id" label="ID" width="80"></el-table-column>
+                    <el-table-column label="头像" width="80">
+                         <template slot-scope="scope">
+                            <img :src="scope.row.avatar || 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0'" style="width: 40px; height: 40px; border-radius: 50%;">
+                        </template>
+                    </el-table-column>
+                    <el-table-column prop="openid" label="OpenID" show-overflow-tooltip></el-table-column>
+                    <el-table-column prop="nickname" label="昵称">
+                         <template slot-scope="scope">
+                            {{ scope.row.nickname || scope.row.username || '未设置' }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column prop="createTime" label="注册时间">
+                        <template slot-scope="scope">
+                            {{ new Date(scope.row.createTime).toLocaleString() }}
+                        </template>
+                    </el-table-column>
+                </el-table>
+            </div>
+
+            <!-- 商品列表视图 -->
+            <div v-if="currentView === 'goods'" class="card-box">
+                <div class="action-bar">
+                    <div style="display: flex; align-items: center;">
+                        <el-button icon="el-icon-back" circle size="mini" @click="currentView = 'shops'; currentShop = null" style="margin-right: 10px;"></el-button>
+                        <span style="font-size: 18px; font-weight: bold;">{{ currentShop ? currentShop.name : '' }} - 商品管理</span>
+                    </div>
+                    <div>
+                        <el-input v-model="goodsSearchQuery" placeholder="搜索商品..." prefix-icon="el-icon-search" style="width: 200px; margin-right: 10px;" size="small"></el-input>
+                        <el-button type="primary" icon="el-icon-plus" size="small" @click="openGoodsModal(null)">添加商品</el-button>
+                    </div>
+                </div>
+
+                <el-table :data="filteredGoods" style="width: 100%" v-loading="loadingGoods">
+                    <el-table-column prop="id" label="ID" width="120"></el-table-column>
+                    <el-table-column label="图片" width="100">
+                        <template slot-scope="scope">
+                            <img :src="scope.row.url" class="goods-thumb">
+                        </template>
+                    </el-table-column>
+                    <el-table-column prop="title" label="商品名称" show-overflow-tooltip></el-table-column>
+                    <el-table-column prop="price" label="价格" width="120">
+                        <template slot-scope="scope">¥{{ scope.row.price }}</template>
+                    </el-table-column>
+                    <el-table-column label="操作" width="150" align="right">
+                        <template slot-scope="scope">
+                            <el-button size="mini" type="text" @click="openGoodsModal(scope.row)">编辑</el-button>
+                            <el-button size="mini" type="text" style="color: #f56c6c;" @click="deleteGoods(scope.row)">删除</el-button>
+                        </template>
+                    </el-table-column>
+                </el-table>
+            </div>
+        </div>
+
+        <!-- 店铺弹窗 -->
+        <el-dialog :title="shopForm.id ? '编辑店铺' : '添加店铺'" :visible.sync="shopVisible" width="500px">
+            <el-form :model="shopForm" label-width="80px">
+                <el-form-item label="店铺名称">
+                    <el-input v-model="shopForm.name"></el-input>
+                </el-form-item>
+                <el-form-item label="店铺描述">
+                    <el-input v-model="shopForm.desc" type="textarea"></el-input>
+                </el-form-item>
+                <el-form-item label="Logo URL">
+                    <el-input v-model="shopForm.logo" placeholder="输入图片地址或上传"></el-input>
+                </el-form-item>
+                <el-form-item label="本地上传">
+                    <input type="file" @change="e => handleFileUpload(e, 'shop')" accept="image/*">
+                    <div v-if="shopForm.logo" style="margin-top: 10px;">
+                        <img :src="shopForm.logo" style="height: 60px; border-radius: 4px;">
+                    </div>
+                </el-form-item>
+            </el-form>
+            <div slot="footer" class="dialog-footer">
+                <el-button @click="shopVisible = false">取 消</el-button>
+                <el-button type="primary" @click="saveShop">确 定</el-button>
+            </div>
+        </el-dialog>
+
+        <!-- 商品弹窗 -->
+        <el-dialog :title="goodsForm.id ? '编辑商品' : '添加商品'" :visible.sync="goodsVisible" width="600px">
+            <el-form :model="goodsForm" label-width="80px">
+                <el-form-item label="商品名称">
+                    <el-input v-model="goodsForm.title"></el-input>
+                </el-form-item>
+                <el-form-item label="价格">
+                    <el-input v-model="goodsForm.price" type="number"></el-input>
+                </el-form-item>
+                <el-form-item label="图片URL">
+                    <el-input v-model="goodsForm.url" placeholder="输入图片地址或上传"></el-input>
+                </el-form-item>
+                <el-form-item label="本地上传">
+                    <input type="file" @change="e => handleFileUpload(e, 'goods')" accept="image/*">
+                    <div v-if="goodsForm.url" style="margin-top: 10px;">
+                        <img :src="goodsForm.url" style="height: 80px; border-radius: 4px;">
+                    </div>
+                </el-form-item>
+            </el-form>
+            <div slot="footer" class="dialog-footer">
+                <el-button @click="goodsVisible = false">取 消</el-button>
+                <el-button type="primary" @click="saveGoods">确 定</el-button>
+            </div>
+        </el-dialog>
+    </div>
+
+    <!-- Vue 2 & Element UI -->
+    <script src="https://unpkg.com/vue@2/dist/vue.js"></script>
+    <script src="https://unpkg.com/element-ui/lib/index.js"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+
+    <script>
+        const API_BASE = 'http://localhost:3001/api';
+
+        new Vue({
+            el: '#app',
+            data: {
+                activeIndex: 'shops',
+                currentView: 'shops',
+                currentShop: null,
+                loading: false,
+                loadingGoods: false,
+                shops: [],
+                goods: [],
+                users: [],
+                searchQuery: '',
+                goodsSearchQuery: '',
+                
+                shopVisible: false,
+                shopForm: { id: null, name: '', desc: '', logo: '' },
+                
+                goodsVisible: false,
+                goodsForm: { id: null, title: '', price: '', url: '', topimage: '', details: '', shopId: '' }
+            },
+            computed: {
+                filteredShops() {
+                    if (!this.searchQuery) return this.shops;
+                    const q = this.searchQuery.toLowerCase();
+                    return this.shops.filter(s => s.name.toLowerCase().includes(q));
+                },
+                filteredGoods() {
+                    let list = this.goods.filter(g => g.shopId == this.currentShop.id);
+                    if (this.goodsSearchQuery) {
+                        const q = this.goodsSearchQuery.toLowerCase();
+                        list = list.filter(g => g.title.toLowerCase().includes(q));
+                    }
+                    return list;
+                }
+            },
+            created() {
+                if (!localStorage.getItem('adminToken')) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+                this.fetchShops();
+            },
+            methods: {
+                getHeaders() {
+                    return { 'x-admin-token': localStorage.getItem('adminToken') };
+                },
+                handleSelect(key) {
+                    if (key === 'refunds') {
+                        window.location.href = 'refunds.html';
+                    } else if (key === 'shops') {
+                        this.currentView = 'shops';
+                        this.currentShop = null;
+                    } else if (key === 'users') {
+                        this.currentView = 'users';
+                        this.fetchUsers();
+                    }
+                },
+                handleCommand(cmd) {
+                    if (cmd === 'logout') {
+                        localStorage.removeItem('adminToken');
+                        window.location.href = 'login.html';
+                    }
+                },
+                
+                // Shops
+                async fetchShops() {
+                    this.loading = true;
+                    try {
+                        const res = await axios.get(API_BASE + '/admin/shops', { headers: this.getHeaders() });
+                        this.shops = res.data.data;
+                    } catch(e) {
+                        this.$message.error('加载店铺失败');
+                        if (e.response && e.response.status === 401) window.location.href = 'login.html';
+                    } finally {
+                        this.loading = false;
+                    }
+                },
+                async fetchUsers() {
+                    this.loading = true;
+                    try {
+                        const res = await axios.get(API_BASE + '/admin/users', { headers: this.getHeaders() });
+                        this.users = res.data.data;
+                    } catch(e) {
+                        this.$message.error('加载用户失败');
+                    } finally {
+                        this.loading = false;
+                    }
+                },
+                openShopModal(shop) {
+                    if (shop) {
+                        this.shopForm = { ...shop };
+                    } else {
+                        this.shopForm = { id: null, name: '', desc: '', logo: '' };
+                    }
+                    this.shopVisible = true;
+                },
+                async saveShop() {
+                    try {
+                        const isEdit = !!this.shopForm.id;
+                        const url = isEdit ? `${API_BASE}/admin/shops/${this.shopForm.id}` : `${API_BASE}/admin/shops`;
+                        const method = isEdit ? 'put' : 'post';
+                        
+                        await axios[method](url, this.shopForm, { headers: this.getHeaders() });
+                        this.$message.success('保存成功');
+                        this.shopVisible = false;
+                        this.fetchShops();
+                    } catch(e) {
+                        this.$message.error('保存失败');
+                    }
+                },
+                deleteShop(shop) {
+                    this.$confirm('确定删除该店铺吗？', '提示', { type: 'warning' }).then(async () => {
+                        await axios.delete(`${API_BASE}/admin/shops/${shop.id}`, { headers: this.getHeaders() });
+                        this.$message.success('删除成功');
+                        this.fetchShops();
+                    });
+                },
+
+                // Goods
+                async enterShop(shop) {
+                    this.currentShop = shop;
+                    this.currentView = 'goods';
+                    this.loadingGoods = true;
+                    try {
+                        const res = await axios.get(API_BASE + '/admin/goods', { headers: this.getHeaders() });
+                        this.goods = res.data.data; // Ideally API should support filtering by shopId, but we filter locally for now as per existing logic
+                    } catch(e) {
+                        this.$message.error('加载商品失败');
+                    } finally {
+                        this.loadingGoods = false;
+                    }
+                },
+                openGoodsModal(goods) {
+                    if (goods) {
+                        this.goodsForm = { ...goods };
+                    } else {
+                        this.goodsForm = { id: null, title: '', price: '', url: '', topimage: '', details: '', shopId: this.currentShop.id };
+                    }
+                    this.goodsVisible = true;
+                },
+                async saveGoods() {
+                    try {
+                        // Auto-fill images
+                        if (this.goodsForm.url && !this.goodsForm.topimage) this.goodsForm.topimage = this.goodsForm.url;
+                        if (this.goodsForm.url && !this.goodsForm.details) this.goodsForm.details = this.goodsForm.url;
+
+                        const isEdit = !!this.goodsForm.id;
+                        const url = isEdit ? `${API_BASE}/admin/goods/${this.goodsForm.id}` : `${API_BASE}/admin/goods`;
+                        const method = isEdit ? 'put' : 'post';
+                        
+                        await axios[method](url, this.goodsForm, { headers: this.getHeaders() });
+                        this.$message.success('保存成功');
+                        this.goodsVisible = false;
+                        // Refresh goods list (fetch all again or just update local)
+                        const res = await axios.get(API_BASE + '/admin/goods', { headers: this.getHeaders() });
+                        this.goods = res.data.data;
+                    } catch(e) {
+                        this.$message.error('保存失败');
+                    }
+                },
+                deleteGoods(goods) {
+                    this.$confirm('确定删除该商品吗？', '提示', { type: 'warning' }).then(async () => {
+                        await axios.delete(`${API_BASE}/admin/goods/${goods.id}`, { headers: this.getHeaders() });
+                        this.$message.success('删除成功');
+                        // Refresh
+                        const res = await axios.get(API_BASE + '/admin/goods', { headers: this.getHeaders() });
+                        this.goods = res.data.data;
+                    });
+                },
+
+                // Upload
+                async handleFileUpload(e, type) {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    const formData = new FormData();
+                    formData.append('file', file);
+                    try {
+                        const res = await axios.post(API_BASE + '/upload', formData);
+                        if (res.data.status === 200) {
+                            if (type === 'shop') this.shopForm.logo = res.data.data.url;
+                            else this.goodsForm.url = res.data.data.url;
+                        } else {
+                            this.$message.error('上传失败');
+                        }
+                    } catch(err) {
+                        this.$message.error('上传出错');
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

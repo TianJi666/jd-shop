@@ -1,0 +1,93 @@
+<view class="container">
+    <!-- 状态卡片 -->
+    <view class="status-card" wx:if="{{ order.status }}">
+        <view class="status-header" wx:if="{{ order.status === 'completed' }}">
+            <van-icon name="checked" color="#07c160" size="28px" />
+            <text class="status-text">已完成</text>
+        </view>
+        <view class="status-header" wx:elif="{{ order.status === 'shipped' }}">
+            <van-icon name="logistics" color="#1989fa" size="28px" />
+            <text class="status-text">运输中</text>
+        </view>
+         <view class="status-header" wx:elif="{{ order.status === 'paid' }}">
+            <van-icon name="balance-pay" color="#1989fa" size="28px" />
+            <text class="status-text">已支付</text>
+        </view>
+        <view class="status-header" wx:elif="{{ order.status === 'refunded' }}">
+            <van-icon name="after-sale" color="#ee0a24" size="28px" />
+            <text class="status-text">售后处理中</text>
+        </view>
+        <view class="status-header" wx:else>
+            <van-icon name="clock-o" color="#ee0a24" size="28px" />
+            <text class="status-text">待付款</text>
+        </view>
+    </view>
+
+    <!-- 地址信息 -->
+    <view class="address-card" wx:if="{{ order.address }}">
+        <view class="address-icon">
+            <van-icon name="location-o" size="22px" color="#333" />
+        </view>
+        <view class="address-info">
+            <view class="user-row">
+                <text class="name">{{ order.address.name }}</text>
+                <text class="phone">{{ order.address.tel }}</text>
+            </view>
+            <view class="address-text">{{ order.address.address }}</view>
+        </view>
+    </view>
+    <view class="address-card" wx:else>
+         <van-empty description="该订单无地址信息" />
+    </view>
+
+    <!-- 简化的商品列表（含下单时间） -->
+    <view class="goods-card">
+        <view class="shop-name">
+            <van-icon name="shop-o" /> 京东自营旗舰店
+        </view>
+        
+        <!-- 下单时间放在这里，作为购买信息的一部分 -->
+        <view class="order-time">
+            下单时间：{{ order.createTimeFormatted }}
+        </view>
+
+        <block wx:for="{{ order.items }}" wx:key="id">
+            <view class="goods-item">
+                <image class="goods-thumb" mode="aspectFill" src="{{ item.url || item.topimage }}"></image>
+                <view class="goods-content">
+                    <view class="goods-title">{{ item.title }}</view>
+                    <view class="goods-bottom">
+                         <van-button wx:if="{{ order.status === 'refund_pending' }}" size="small" round disabled custom-class="after-sales-btn">审核中</van-button>
+                         <van-button wx:elif="{{ order.status === 'refunded' }}" size="small" round disabled custom-class="after-sales-btn">已退款</van-button>
+                         <van-button wx:else size="small" round custom-class="after-sales-btn" bind:click="onAfterSales">申请售后</van-button>
+                    </view>
+                </view>
+            </view>
+        </block>
+    </view>
+
+    <!-- 底部按钮 -->
+    <view class="footer-bar">
+        <block wx:if="{{ order.status === 'pending' }}">
+            <van-button round size="small" custom-class="action-btn" bind:click="onCancelOrder">取消订单</van-button>
+            <van-button round size="small" type="danger" custom-class="action-btn red" bind:click="payOrder">立即支付</van-button>
+        </block>
+        <block wx:elif="{{ order.status === 'shipped' }}">
+            <van-button round size="small" custom-class="action-btn" bind:click="viewLogistics">查看物流</van-button>
+            <van-button round size="small" type="danger" custom-class="action-btn red" bind:click="onConfirmReceipt">确认收货</van-button>
+        </block>
+        <block wx:elif="{{ order.status === 'completed' }}">
+            <van-button round size="small" custom-class="action-btn" bind:click="viewLogistics">查看物流</van-button>
+            <van-button round size="small" type="warning" custom-class="action-btn" bind:click="onReview" wx:if="{{ !order.isReviewed }}">评价</van-button>
+            <van-button round size="small" custom-class="action-btn" bind:click="onDeleteOrder">删除订单</van-button>
+            <van-button round size="small" type="danger" custom-class="action-btn red">再次购买</van-button>
+        </block>
+        <block wx:elif="{{ order.status === 'cancelled' }}">
+            <van-button round size="small" custom-class="action-btn" bind:click="onDeleteOrder">删除订单</van-button>
+            <van-button round size="small" type="danger" custom-class="action-btn red">再次购买</van-button>
+        </block>
+        <block wx:else>
+            <van-button round size="small" type="danger" custom-class="action-btn red">再次购买</van-button>
+        </block>
+    </view>
+</view>

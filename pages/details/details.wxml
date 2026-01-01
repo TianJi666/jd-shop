@@ -1,0 +1,104 @@
+<view class="details" wx:if="{{ goodsDetails.title }}">
+    <!-- 顶部轮播图/主图 -->
+    <view class="banner-container">
+        <image class="topimage" mode="aspectFill" src="{{ goodsDetails.topimage }}"></image>
+    </view>
+
+    <!-- 商品主要信息卡片 -->
+    <view class="info-card">
+        <view class="price-row">
+            <view class="current-price">
+                <text class="symbol">￥</text>
+                <text class="num">{{ goodsDetails.price }}</text>
+                <text class="decimal">.00</text>
+            </view>
+            <view class="actions">
+                <view class="action-item" bindtap="onClickFavorite">
+                    <van-icon name="{{ isFavorite ? 'star' : 'star-o' }}" color="{{ isFavorite ? '#ff5000' : '#999' }}" size="20px" />
+                    <text class="action-text">{{ isFavorite ? '已收藏' : '收藏' }}</text>
+                </view>
+                <view class="action-item">
+                    <van-icon name="share-o" color="#999" size="20px" />
+                    <text class="action-text">分享</text>
+                </view>
+            </view>
+        </view>
+        <view class="title-row">
+            <text class="tag">自营</text>
+            <text class="title">{{ goodsDetails.title }}</text>
+        </view>
+        <view class="desc-row">
+            <text>超光变XMAGE影像 | 昆仑玻璃 | 鸿蒙操作系统3.0</text>
+        </view>
+    </view>
+
+    <!-- 优惠与服务 -->
+    <view class="cell-card">
+        <van-cell is-link>
+            <view slot="title" class="cell-title-row">
+                <text class="cell-label">保障</text>
+                <view class="service-tags">
+                    <text class="service-item"><van-icon name="passed" color="#fa2c19"/> 正品保证</text>
+                    <text class="service-item"><van-icon name="passed" color="#fa2c19"/> 极速退款</text>
+                    <text class="service-item"><van-icon name="passed" color="#fa2c19"/> 七天无理由</text>
+                </view>
+            </view>
+        </van-cell>
+    </view>
+
+    <!-- 评价展示 -->
+    <view class="review-card">
+        <view class="card-header" bindtap="viewAllReviews">
+            <text class="header-title">商品评价 ({{ reviews.length }})</text>
+            <view class="header-more">
+                <text>查看全部</text>
+                <van-icon name="arrow" />
+            </view>
+        </view>
+        <view class="review-preview" wx:if="{{ reviews.length > 0 }}">
+             <!-- 只展示第一条作为预览 -->
+             <view class="review-item">
+                <view class="review-header">
+                    <image class="avatar" src="{{ reviews[0].userInfo.avatarUrl || 'https://img.yzcdn.cn/vant/cat.jpeg' }}"></image>
+                    <text class="nickname">{{ reviews[0].userInfo.nickName || '匿名用户' }}</text>
+                    <van-rate readonly value="{{ reviews[0].score }}" size="10" color="#ffd21e" />
+                </view>
+                <view class="review-content single-line">{{ reviews[0].content }}</view>
+            </view>
+        </view>
+        <view class="no-review" wx:else>暂无评价</view>
+    </view>
+
+    <!-- 店铺信息 -->
+    <view class="shop-card" wx:if="{{ goodsDetails.shop }}" bindtap="goToShop" data-id="{{ goodsDetails.shop.id }}">
+        <view class="shop-info">
+            <image class="shop-logo" src="{{ goodsDetails.shop.logo }}"></image>
+            <view class="shop-text">
+                <view class="shop-name">{{ goodsDetails.shop.name }} <text class="shop-tag">官方</text></view>
+                <view class="shop-desc">综合体验 ⭐⭐⭐⭐⭐</view>
+            </view>
+        </view>
+        <van-button round size="small" color="linear-gradient(to right, #ff6034, #ee0a24)">进店逛逛</van-button>
+    </view>
+
+    <!-- 商品详情图 -->
+    <view class="detail-card">
+        <view class="detail-header">
+            <view class="line"></view>
+            <text>商品详情</text>
+            <view class="line"></view>
+        </view>
+        <view class="detail-content">
+            <image mode="widthFix" src="{{ goodsDetails.details }}"></image>
+        </view>
+    </view>
+
+    <!-- 底部操作栏 -->
+    <van-goods-action>
+        <van-goods-action-icon icon="chat-o" text="客服" bind:click="onClickKF" />
+        <van-goods-action-icon icon="cart-o" text="购物车" bind:click="onClickCart" />
+        <van-goods-action-button text="加入购物车" type="warning" bind:click="onClickAddCart" />
+        <van-goods-action-button text="立即购买" bind:click="onClickBuy" />
+    </van-goods-action>
+</view>
+<van-empty description="商品不存在或加载失败" wx:else />

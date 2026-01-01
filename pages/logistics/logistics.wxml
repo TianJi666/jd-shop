@@ -1,0 +1,15 @@
+<view class="container">
+    <view class="logistics-info" wx:if="{{ logistics.length > 0 }}">
+        <view class="company-info">
+            <text>物流公司：顺丰速运</text>
+            <text>运单号：SF1234567890</text>
+        </view>
+        <van-steps
+            steps="{{ logistics }}"
+            active="{{ 0 }}"
+            direction="vertical"
+            active-color="#fa2c19"
+        />
+    </view>
+    <van-empty description="暂无物流信息" wx:else />
+</view>

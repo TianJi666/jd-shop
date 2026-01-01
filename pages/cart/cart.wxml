@@ -1,0 +1,38 @@
+<view class="cart">
+    <view class="list" wx:if="{{ cartData.length > 0 }}">
+        <view class="cart-item" wx:for="{{ cartData }}" wx:key="id">
+            <van-swipe-cell right-width="{{ 65 }}">
+                <view class="goods-item">
+                    <view class="checkbox">
+                        <van-checkbox value="{{ item.selected }}" data-id="{{ item.id }}" bind:change="onChange"></van-checkbox>
+                    </view>
+                    <view class="goods-info">
+                        <van-card 
+                            price="{{ item.price }}" 
+                            title="{{ item.title }}" 
+                            thumb="{{ item.image }}"
+                        >
+                            <view slot="num">
+                                <van-stepper value="{{ item.num }}" data-id="{{ item.id }}" bind:change="onNumChange" integer />
+                            </view>
+                        </van-card>
+                    </view>
+                </view>
+                <view data-id="{{ item.id }}" bindtap="delCartHandle" slot="right" class="van-swipe-cell-right">删除</view>
+            </van-swipe-cell>
+        </view>
+        
+        <!-- 底部提交栏 -->
+        <van-submit-bar
+            price="{{ totalPrice }}"
+            button-text="提交订单"
+            bind:submit="onSubmit"
+        >
+            <van-checkbox value="{{ allChecked }}" bind:change="onAllCheck">全选</van-checkbox>
+        </van-submit-bar>
+    </view>
+    
+    <view class="empty" wx:else>
+        <van-empty description="购物车空空如也" />
+    </view>
+</view>

@@ -1,0 +1,21 @@
+<view class="address-container">
+    <view class="list" wx:if="{{ addressList.length > 0 }}">
+        <view class="address-item" wx:for="{{ addressList }}" wx:key="id" bindtap="onSelect" data-id="{{ item.id }}">
+            <view class="info">
+                <view class="user-row">
+                    <text class="name">{{ item.name }}</text>
+                    <text class="tel">{{ item.tel }}</text>
+                    <van-tag type="danger" wx:if="{{ item.isDefault }}">默认</van-tag>
+                </view>
+                <view class="address-text">{{ item.address }}</view>
+            </view>
+            <van-icon name="edit" class="edit-icon" catchtap="onEdit" data-id="{{ item.id }}" />
+        </view>
+    </view>
+    
+    <van-empty description="暂无收货地址" wx:else />
+    
+    <view class="bottom-btn">
+        <van-button type="danger" block round bind:click="onAdd">添加收货地址</van-button>
+    </view>
+</view>

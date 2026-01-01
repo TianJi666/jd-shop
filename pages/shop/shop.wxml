@@ -1,0 +1,36 @@
+<view class="shop-container">
+    <view class="shop-header">
+        <image class="shop-bg" mode="aspectFill" src="https://img10.360buyimg.com/img/jfs/t1/192230/28/29286/92822/633400e4E70845187/8408107767118320.jpg"></image>
+        <view class="shop-info-overlay">
+            <view class="shop-logo-wrapper">
+                <image class="shop-logo" mode="aspectFit" src="{{ shopInfo.logo }}"></image>
+            </view>
+            <view class="shop-meta">
+                <text class="shop-name">{{ shopInfo.name }}</text>
+                <text class="shop-desc">{{ shopInfo.desc }}</text>
+                <view class="shop-tags">
+                    <text class="tag">自营</text>
+                    <text class="tag">品牌授权</text>
+                </view>
+            </view>
+            <view class="follow-btn">
+                <van-button 
+                    round 
+                    size="small" 
+                    color="{{ isFollowed ? '#ccc' : '#fa2c19' }}" 
+                    bind:click="toggleFollow"
+                >
+                    {{ isFollowed ? '已关注' : '+ 关注' }}
+                </van-button>
+            </view>
+        </view>
+    </view>
+
+    <view class="shop-content">
+        <view class="section-title">
+            <van-icon name="fire" color="#fa2c19" />
+            <text>全部商品</text>
+        </view>
+        <goods-list goodsData="{{ goodsList }}"></goods-list>
+    </view>
+</view>

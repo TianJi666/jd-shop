@@ -1,0 +1,39 @@
+.container {
+    padding: 20rpx;
+    background-color: #f7f8fa;
+    min-height: 100vh;
+    padding-bottom: 100rpx;
+}
+
+.review-item {
+    background: #fff;
+    border-radius: 12rpx;
+    padding: 20rpx;
+    margin-bottom: 20rpx;
+}
+
+.rate-box {
+    display: flex;
+    align-items: center;
+    padding: 20rpx 0;
+    border-bottom: 1rpx solid #eee;
+}
+
+.rate-box text {
+    font-size: 28rpx;
+    margin-right: 20rpx;
+}
+
+.upload-box {
+    padding-top: 20rpx;
+}
+
+.submit-btn {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20rpx;
+    background: #fff;
+    box-shadow: 0 -2rpx 10rpx rgba(0,0,0,0.05);
+}

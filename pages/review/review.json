@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "发表评价",
+  "usingComponents": {
+    "van-rate": "@vant/weapp/rate/index",
+    "van-field": "@vant/weapp/field/index",
+    "van-uploader": "@vant/weapp/uploader/index",
+    "van-button": "@vant/weapp/button/index",
+    "van-card": "@vant/weapp/card/index"
+  }
+}

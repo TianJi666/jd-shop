@@ -1,0 +1,124 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #ededed;
+}
+
+.chat-list {
+  flex: 1;
+  padding: 20rpx 0;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.time {
+  text-align: center;
+  font-size: 22rpx;
+  color: #b2b2b2;
+  margin: 30rpx 0;
+}
+
+.message-item {
+  display: flex;
+  margin-bottom: 30rpx;
+  align-items: flex-start;
+  padding: 0 20rpx;
+}
+
+.message-item.self {
+  flex-direction: row-reverse;
+}
+
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 10rpx;
+  flex-shrink: 0;
+}
+
+.message-item.other .avatar {
+  margin-right: 20rpx;
+}
+
+.message-item.self .avatar {
+  margin-left: 20rpx;
+}
+
+.content {
+  max-width: 70%;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  font-size: 30rpx;
+  color: #000;
+  line-height: 1.5;
+  word-break: break-all;
+  position: relative;
+  min-height: 40rpx;
+}
+
+.message-item.other .content {
+  background-color: #fff;
+  border: 1rpx solid #e5e5e5;
+}
+
+.message-item.self .content {
+  background-color: #95ec69;
+  border: 1rpx solid #87d25a;
+}
+
+/* Triangles */
+.content::before {
+  content: '';
+  position: absolute;
+  top: 26rpx;
+  width: 0;
+  height: 0;
+  border: 12rpx solid transparent;
+}
+
+.message-item.other .content::before {
+  left: -22rpx;
+  border-right: 12rpx solid #fff;
+}
+
+.message-item.self .content::before {
+  right: -22rpx;
+  border-left: 12rpx solid #95ec69;
+}
+
+.msg-img {
+  max-width: 300rpx;
+  border-radius: 8rpx;
+  display: block;
+}
+
+.footer {
+  background-color: #f7f7f7;
+  padding: 16rpx 20rpx;
+  display: flex;
+  align-items: center;
+  border-top: 1rpx solid #dcdcdc;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+}
+
+.input-wrapper {
+  flex: 1;
+  background-color: #fff;
+  border-radius: 10rpx;
+  padding: 14rpx 20rpx;
+  margin-right: 20rpx;
+  display: flex;
+  align-items: center;
+}
+
+.chat-input {
+  flex: 1;
+  font-size: 30rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+}
+
+.icon-btn {
+  padding: 10rpx;
+}

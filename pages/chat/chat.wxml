@@ -1,0 +1,35 @@
+<view class="container">
+  <scroll-view class="chat-list" scroll-y scroll-into-view="{{ scrollIntoView }}" scroll-with-animation>
+    <block wx:for="{{ messages }}" wx:key="id">
+      <!-- Time -->
+      <view class="time" wx:if="{{ item.showTime }}">{{ item.timeFormatted }}</view>
+      
+      <!-- Message Item -->
+      <view class="message-item {{ item.sender === 'user' ? 'self' : 'other' }}" id="msg-{{ item.id }}">
+        <image class="avatar" src="{{ item.sender === 'user' ? userInfo.avatarUrl : '/images/service.png' }}"></image>
+        <view class="content">
+          <text wx:if="{{ item.type === 'text' }}">{{ item.content }}</text>
+          <image wx:if="{{ item.type === 'image' }}" src="{{ item.content }}" mode="widthFix" class="msg-img" bindtap="previewImage" data-src="{{ item.content }}"></image>
+        </view>
+      </view>
+    </block>
+    <view id="scroll-bottom" style="height: 1px;"></view>
+  </scroll-view>
+
+  <view class="footer">
+    <view class="icon-btn" bindtap="onChooseImage">
+      <van-icon name="photo-o" size="28px" color="#333" />
+    </view>
+    <view class="input-wrapper">
+      <input 
+        class="chat-input"
+        value="{{ inputValue }}"
+        placeholder="请输入消息..."
+        bindinput="onInputChange"
+        bindconfirm="onSend"
+        confirm-type="send"
+      />
+    </view>
+    <van-button size="small" type="primary" round custom-style="padding: 0 30rpx;" bind:click="onSend">发送</van-button>
+  </view>
+</view>

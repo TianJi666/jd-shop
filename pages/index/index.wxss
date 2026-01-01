@@ -1,0 +1,35 @@
+.index-container {
+    background-color: #f7f8fa;
+    min-height: 100vh;
+}
+
+.header{
+    background: #fa2c19;
+    width: 100%;
+    /* Increase height to accommodate swiper */
+    height: 200px; 
+    border-bottom-left-radius: 30rpx;
+    border-bottom-right-radius: 30rpx;
+    position: relative;
+    z-index: 1;
+    padding-bottom: 20px;
+}
+
+swiper {
+    margin: 0 10px;
+    margin-top: 5px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(0);
+}
+
+.nav{
+    margin: 5px 10px 10px; /* Pull up to overlap with header */
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    position: relative;
+    z-index: 2;
+}

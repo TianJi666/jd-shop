@@ -1,0 +1,27 @@
+<view class="search-container">
+    <van-search value="{{ value }}" placeholder="请输入搜索关键词" use-action-slot bind:change="onChange" bind:search="onSearch" shape="round">
+        <view slot="action" bind:tap="onSearchCliclk" class="search-btn">搜索</view>
+    </van-search>
+
+    <!-- 历史搜索 -->
+    <view class="search-section" wx:if="{{ historySearch.length > 0 }}">
+        <view class="section-header">
+            <text class="title">历史搜索</text>
+            <van-icon name="delete-o" size="16px" color="#999" bind:click="clearHistory" />
+        </view>
+        <view class="list-keywords">
+            <text data-keyword="{{ item }}" bindtap="clickKeyword" class="item" wx:for="{{ historySearch }}" wx:key="index">{{ item }}</text>
+        </view>
+    </view>
+
+    <!-- 热门搜索 -->
+    <view class="search-section">
+        <view class="section-header">
+            <text class="title">热门搜索</text>
+            <van-icon name="fire-o" size="16px" color="#ee0a24" />
+        </view>
+        <view class="list-keywords">
+            <text data-keyword="{{ item.content }}" bindtap="clickKeyword" class="item" wx:for="{{ hotSearch }}" wx:key="index">{{ item.content }}</text>
+        </view>
+    </view>
+</view>

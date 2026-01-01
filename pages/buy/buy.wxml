@@ -1,0 +1,43 @@
+<view class="buy-container">
+    <view class="address-box" bindtap="onSelectAddress">
+        <block wx:if="{{ currentAddress }}">
+            <van-cell 
+                title="{{ currentAddress.name }} {{ currentAddress.tel }}" 
+                label="{{ currentAddress.address }}" 
+                icon="location-o" 
+                is-link 
+            />
+        </block>
+        <block wx:else>
+            <van-cell title="请选择收货地址" icon="location-o" is-link />
+        </block>
+    </view>
+
+    <view class="goods-list">
+        <block wx:for="{{ goodsList }}" wx:key="id">
+            <van-card
+                num="{{ item.num }}"
+                price="{{ item.price }}"
+                title="{{ item.title }}"
+                thumb="{{ item.url || item.topimage }}"
+            />
+        </block>
+    </view>
+
+    <van-submit-bar
+        price="{{ totalPrice }}"
+        button-text="提交订单"
+        bind:submit="onSubmit"
+    />
+
+    <!-- 模拟支付弹窗 -->
+    <van-popup show="{{ showPay }}" bind:close="onClosePay" position="bottom" custom-style="height: 40%;">
+        <view class="pay-popup">
+            <view class="pay-title">确认付款</view>
+            <view class="pay-price">￥{{ totalPrice / 100 }}.00</view>
+            <view class="pay-btn">
+                <van-button type="primary" block bind:click="onPay">微信支付</van-button>
+            </view>
+        </view>
+    </van-popup>
+</view>

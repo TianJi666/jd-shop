@@ -1,0 +1,11 @@
+{
+    "navigationBarTitleText": "收货地址",
+    "usingComponents": {
+        "van-empty": "@vant/weapp/empty/index",
+        "van-button": "@vant/weapp/button/index",
+        "van-cell": "@vant/weapp/cell/index",
+        "van-cell-group": "@vant/weapp/cell-group/index",
+        "van-tag": "@vant/weapp/tag/index",
+        "van-icon": "@vant/weapp/icon/index"
+    }
+}

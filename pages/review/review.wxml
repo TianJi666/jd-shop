@@ -1,0 +1,37 @@
+<view class="container">
+    <block wx:for="{{ goodsList }}" wx:key="id">
+        <view class="review-item">
+            <van-card
+                thumb="{{ item.topimage || item.image }}"
+                title="{{ item.title }}"
+                price="{{ item.price }}"
+            />
+            <view class="rate-box">
+                <text>评分：</text>
+                <van-rate value="{{ item.score || 5 }}" bind:change="onScoreChange" data-index="{{ index }}" />
+            </view>
+            <van-field
+                value="{{ item.content }}"
+                type="textarea"
+                placeholder="说说你的使用心得..."
+                autosize
+                border="{{ false }}"
+                bind:change="onContentChange"
+                data-index="{{ index }}"
+            />
+            <view class="upload-box">
+                <van-uploader 
+                    file-list="{{ item.fileList || [] }}" 
+                    bind:after-read="afterRead" 
+                    bind:delete="deleteImg"
+                    data-index="{{ index }}"
+                    max-count="3"
+                />
+            </view>
+        </view>
+    </block>
+    
+    <view class="submit-btn">
+        <van-button type="danger" block round bind:click="onSubmit">提交评价</van-button>
+    </view>
+</view>

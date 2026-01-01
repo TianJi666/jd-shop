@@ -1,0 +1,87 @@
+.list {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    background-color: #f7f8fa;
+}
+
+.list .item {
+    width: 48.5%; /* Slightly wider */
+    background: #fff;
+    margin-bottom: 10px;
+    border-radius: 16rpx; /* More rounded */
+    overflow: hidden;
+    box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.05); /* Softer shadow */
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s;
+}
+
+/* Optional: Add active state */
+.list .item:active {
+    transform: scale(0.98);
+}
+
+.list .item .goods_img {
+    width: 100%;
+    height: 0;
+    padding-bottom: 100%; /* Square image container */
+    position: relative;
+    background-color: #f0f0f0; /* Placeholder color */
+    overflow: hidden; /* Ensure image doesn't overflow */
+}
+
+.list .item .goods_img image {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    animation: fadeIn 0.5s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+.list .item .goods_info {
+    padding: 10px; /* More padding */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+}
+
+.list .item .goods_info .goods_name {
+    font-size: 13px;
+    text-align: left;
+    line-height: 1.4;
+    height: 38px; /* 2 lines approx */
+    font-family: -apple-system, Helvetica, sans-serif;
+    overflow: hidden;
+    color: #333;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    word-break: break-all;
+    margin-bottom: 8px;
+}
+
+.list .item .goods_info .goods_price {
+    font-style: normal;
+    font-family: JDZH-Regular, sans-serif;
+    display: inline-block;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #ff4142;
+    font-weight: bold;
+}
+
+.list .item .goods_info .goods_price .price-text {
+    font-size: 18px; /* Larger price */
+}

@@ -1,0 +1,35 @@
+<view class="container">
+    <van-tabs active="{{ active }}" bind:change="onTabChange" color="#fa2c19">
+        <van-tab title="商品" name="goods">
+            <view class="list" wx:if="{{ goodsList.length > 0 }}">
+                <view class="item" wx:for="{{ goodsList }}" wx:key="id" bindtap="onGoodsClick" data-id="{{ item.targetId }}">
+                    <van-card
+                        price="{{ item.extraInfo.price }}"
+                        title="{{ item.extraInfo.title }}"
+                        thumb="{{ item.extraInfo.image }}"
+                    >
+                        <view slot="footer">
+                            <van-button size="mini" catchtap="onRemove" data-item="{{ item }}">取消收藏</van-button>
+                        </view>
+                    </van-card>
+                </view>
+            </view>
+            <van-empty description="暂无收藏商品" wx:else />
+        </van-tab>
+        <van-tab title="店铺" name="shop">
+             <view class="list" wx:if="{{ shopList.length > 0 }}">
+                <view class="shop-item" wx:for="{{ shopList }}" wx:key="id" bindtap="onShopClick" data-id="{{ item.targetId }}">
+                    <view class="shop-info">
+                        <image class="shop-logo" src="{{ item.extraInfo.logo }}" mode="aspectFill"></image>
+                        <view class="shop-text">
+                            <view class="shop-name">{{ item.extraInfo.name }}</view>
+                            <view class="shop-desc">{{ item.extraInfo.desc || '暂无介绍' }}</view>
+                        </view>
+                    </view>
+                    <van-button size="mini" catchtap="onRemove" data-item="{{ item }}">取消关注</van-button>
+                </view>
+             </view>
+             <van-empty description="暂无关注店铺" wx:else />
+        </van-tab>
+    </van-tabs>
+</view>

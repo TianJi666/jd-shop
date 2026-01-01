@@ -1,0 +1,57 @@
+.address-container {
+    min-height: 100vh;
+    background-color: #f7f8fa;
+    padding-bottom: 80px;
+}
+
+.address-item {
+    background-color: #fff;
+    padding: 15px;
+    margin-bottom: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.info {
+    flex: 1;
+    margin-right: 10px;
+}
+
+.user-row {
+    margin-bottom: 8px;
+}
+
+.name {
+    font-size: 16px;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.tel {
+    color: #666;
+    margin-right: 5px;
+}
+
+.address-text {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.4;
+}
+
+.edit-icon {
+    font-size: 20px;
+    color: #999;
+    padding: 10px;
+}
+
+.bottom-btn {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px 15px;
+    box-sizing: border-box;
+    background-color: #fff;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}

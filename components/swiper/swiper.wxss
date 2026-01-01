@@ -1,0 +1,15 @@
+.swiper{
+    /* padding: 0 10px; */
+}
+.myswiper {
+    height: 300rpx;
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    transform: translateY(0);
+}
+image{
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+}

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>售后管理 - 暨南商城后台</title>
+    <link rel="stylesheet" href="https://unpkg.com/element-ui/lib/theme-chalk/index.css">
+    <style>
+        body { margin: 0; padding: 0; background-color: #f0f2f5; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        .header { background-color: #fff; box-shadow: 0 1px 4px rgba(0,21,41,.08); padding: 0 20px; display: flex; justify-content: space-between; align-items: center; height: 60px; }
+        .logo { font-size: 20px; font-weight: bold; color: #fa2c19; text-decoration: none; display: flex; align-items: center; }
+        .el-menu-demo { border-bottom: none !important; }
+        .user-dropdown { cursor: pointer; color: #606266; }
+        
+        .main-container { padding: 20px; max-width: 1200px; margin: 0 auto; }
+        .card-box { background: #fff; padding: 20px; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); min-height: 500px; }
+        .action-bar { margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        
+        .status-tag { padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+        .status-pending { background: #e6f7ff; color: #1890ff; border: 1px solid #91d5ff; }
+        .status-approved { background: #f6ffed; color: #52c41a; border: 1px solid #b7eb8f; }
+        .status-rejected { background: #fff1f0; color: #f5222d; border: 1px solid #ffa39e; }
+        
+        .goods-info { display: flex; align-items: center; margin-bottom: 8px; }
+        .goods-thumb { width: 50px; height: 50px; object-fit: cover; margin-right: 10px; border-radius: 4px; }
+        .goods-detail { flex: 1; }
+        .goods-title { font-size: 13px; color: #333; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 300px; }
+        .goods-price { font-size: 12px; color: #999; }
+        .img-preview { width: 80px; height: 80px; margin-right: 8px; cursor: pointer; border-radius: 4px; border: 1px solid #eee; }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="header">
+            <div class="logo">
+                <i class="el-icon-s-shop" style="margin-right: 8px;"></i> 暨南商城后台
+            </div>
+            <el-menu :default-active="activeIndex" mode="horizontal" @select="handleSelect" class="el-menu-demo">
+                <el-menu-item index="shops">店铺管理</el-menu-item>
+                <el-menu-item index="refunds">售后管理</el-menu-item>
+            </el-menu>
+            <el-dropdown @command="handleCommand">
+                <span class="user-dropdown">
+                    管理员 <i class="el-icon-arrow-down el-icon--right"></i>
+                </span>
+                <el-dropdown-menu slot="dropdown">
+                    <el-dropdown-item command="logout">退出登录</el-dropdown-item>
+                </el-dropdown-menu>
+            </el-dropdown>
+        </div>
+        
+        <div class="main-container">
+            <div class="card-box">
+                <div class="action-bar">
+                    <div style="font-size: 18px; font-weight: bold;">售后申请列表</div>
+                    <el-button type="primary" size="small" icon="el-icon-refresh" @click="fetchRefunds">刷新</el-button>
+                </div>
+                
+                <el-table :data="refunds" style="width: 100%" v-loading="loading">
+                    <el-table-column prop="orderId" label="订单号" width="180"></el-table-column>
+                    <el-table-column label="商品信息" min-width="250">
+                        <template slot-scope="scope">
+                            <div v-for="item in scope.row.orderItems" :key="item.id" class="goods-info">
+                                <img :src="item.url || item.topimage" class="goods-thumb">
+                                <div class="goods-detail">
+                                    <div class="goods-title">{{ item.title }}</div>
+                                    <div class="goods-price">¥{{ item.price }} x {{ item.num }}</div>
+                                </div>
+                            </div>
+                        </template>
+                    </el-table-column>
+                    <el-table-column prop="type" label="类型" width="100">
+                        <template slot-scope="scope">
+                            {{ scope.row.type === 'refund_only' ? '仅退款' : '退货退款' }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column prop="reason" label="原因" width="120"></el-table-column>
+                    <el-table-column label="凭证" width="150">
+                        <template slot-scope="scope">
+                            <img v-for="img in scope.row.images" :src="img" class="img-preview" @click="previewImage(img)">
+                        </template>
+                    </el-table-column>
+                    <el-table-column prop="status" label="状态" width="100">
+                        <template slot-scope="scope">
+                            <span :class="'status-tag status-' + scope.row.status">
+                                {{ getStatusText(scope.row.status) }}
+                            </span>
+                        </template>
+                    </el-table-column>
+                    <el-table-column prop="createTime" label="申请时间" width="160">
+                         <template slot-scope="scope">
+                            {{ formatDate(scope.row.createTime) }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="操作" width="180" fixed="right">
+                        <template slot-scope="scope">
+                            <div v-if="scope.row.status === 'pending'">
+                                <el-button size="mini" type="success" @click="handleAudit(scope.row.orderId, 'approve')">同意</el-button>
+                                <el-button size="mini" type="danger" @click="handleAudit(scope.row.orderId, 'reject')">拒绝</el-button>
+                            </div>
+                            <span v-else style="color: #999; font-size: 12px;">已处理</span>
+                        </template>
+                    </el-table-column>
+                </el-table>
+            </div>
+        </div>
+
+        <el-dialog :visible.sync="dialogVisible">
+            <img width="100%" :src="dialogImageUrl" alt="">
+        </el-dialog>
+    </div>
+
+    <script src="https://unpkg.com/vue@2/dist/vue.js"></script>
+    <script src="https://unpkg.com/element-ui/lib/index.js"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script>
+        new Vue({
+            el: '#app',
+            data: {
+                activeIndex: 'refunds',
+                loading: false,
+                refunds: [],
+                dialogImageUrl: '',
+                dialogVisible: false,
+                baseUrl: 'http://localhost:3001'
+            },
+            created() {
+                const token = localStorage.getItem('adminToken');
+                if (!token) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+                this.fetchRefunds();
+            },
+            methods: {
+                handleSelect(key) {
+                    if (key === 'shops') {
+                        window.location.href = 'index.html';
+                    }
+                },
+                handleCommand(cmd) {
+                    if (cmd === 'logout') {
+                        localStorage.removeItem('adminToken');
+                        window.location.href = 'login.html';
+                    }
+                },
+                async fetchRefunds() {
+                    this.loading = true;
+                    try {
+                        const token = localStorage.getItem('adminToken');
+                        const res = await axios.get(this.baseUrl + '/api/admin/refunds', {
+                            headers: { 'x-admin-token': token }
+                        });
+                        if (res.data.status === 200) {
+                            this.refunds = res.data.data;
+                        } else {
+                            this.$message.error(res.data.msg);
+                        }
+                    } catch (e) {
+                        this.$message.error('加载失败');
+                        if (e.response && e.response.status === 401) {
+                            window.location.href = 'login.html';
+                        }
+                    } finally {
+                        this.loading = false;
+                    }
+                },
+                getStatusText(status) {
+                    const map = {
+                        'pending': '待审核',
+                        'approved': '已同意',
+                        'rejected': '已拒绝'
+                    };
+                    return map[status] || status;
+                },
+                formatDate(dateStr) {
+                    if (!dateStr) return '';
+                    const date = new Date(dateStr);
+                    return `${date.getFullYear()}-${(date.getMonth()+1).toString().padStart(2,'0')}-${date.getDate().toString().padStart(2,'0')} ${date.getHours().toString().padStart(2,'0')}:${date.getMinutes().toString().padStart(2,'0')}`;
+                },
+                previewImage(url) {
+                    this.dialogImageUrl = url;
+                    this.dialogVisible = true;
+                },
+                handleAudit(orderId, action) {
+                    const actionText = action === 'approve' ? '同意' : '拒绝';
+                    this.$confirm(`确定要${actionText}该退款申请吗？`, '提示', {
+                        confirmButtonText: '确定',
+                        cancelButtonText: '取消',
+                        type: action === 'approve' ? 'success' : 'warning'
+                    }).then(async () => {
+                        try {
+                            const token = localStorage.getItem('adminToken');
+                            const res = await axios.post(this.baseUrl + '/api/admin/refund/audit', {
+                                orderId,
+                                action
+                            }, {
+                                headers: { 'x-admin-token': token }
+                            });
+                            
+                            if (res.data.status === 200) {
+                                this.$message.success('操作成功');
+                                this.fetchRefunds();
+                            } else {
+                                this.$message.error(res.data.msg);
+                            }
+                        } catch (e) {
+                            this.$message.error('操作失败');
+                        }
+                    }).catch(() => {});
+                }
+            }
+        });
+    </script>
+</body>
+</html>

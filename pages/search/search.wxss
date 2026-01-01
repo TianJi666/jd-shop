@@ -1,0 +1,41 @@
+.search-container {
+    min-height: 100vh;
+    background-color: #fff;
+}
+
+.search-btn {
+    padding: 0 10px;
+    color: #333;
+}
+
+.search-section {
+    padding: 15px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+}
+
+.list-keywords {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.item {
+    padding: 6px 12px;
+    background: #f7f8fa;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #666;
+    border-radius: 16px; /* Pill shape */
+}

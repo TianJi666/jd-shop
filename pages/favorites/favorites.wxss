@@ -1,0 +1,56 @@
+.container {
+    min-height: 100vh;
+    background-color: #f7f8fa;
+    padding-bottom: 20rpx;
+}
+
+.list {
+    padding: 20rpx;
+}
+
+.item {
+    margin-bottom: 20rpx;
+    background: #fff;
+    border-radius: 12rpx;
+    overflow: hidden;
+}
+
+.shop-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 20rpx;
+    margin-bottom: 20rpx;
+    border-radius: 12rpx;
+}
+
+.shop-info {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.shop-logo {
+    width: 80rpx;
+    height: 80rpx;
+    border-radius: 8rpx;
+    margin-right: 20rpx;
+    background-color: #f0f0f0;
+}
+
+.shop-text {
+    flex: 1;
+}
+
+.shop-name {
+    font-size: 28rpx;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 8rpx;
+}
+
+.shop-desc {
+    font-size: 24rpx;
+    color: #999;
+}

@@ -1,0 +1,36 @@
+.buy-container {
+    min-height: 100vh;
+    background-color: #f7f8fa;
+    padding-bottom: 100px;
+}
+
+.address-box {
+    margin-bottom: 10px;
+    background-color: #fff;
+}
+
+.goods-list {
+    background-color: #fff;
+}
+
+.pay-popup {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.pay-title {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.pay-price {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+.pay-btn {
+    width: 100%;
+}

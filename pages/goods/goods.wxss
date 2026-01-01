@@ -1,0 +1,9 @@
+.goods-container {
+    min-height: 100vh;
+    background-color: #f7f8fa;
+}
+
+.list-wrapper {
+    overflow: hidden; /* 清除子元素浮动影响 */
+    padding-top: 20rpx;
+}

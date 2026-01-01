@@ -1,0 +1,39 @@
+<view class="edit-container">
+    <van-cell-group>
+        <van-field
+            value="{{ name }}"
+            label="姓名"
+            placeholder="收货人姓名"
+            bind:change="onNameChange"
+        />
+        <van-field
+            value="{{ tel }}"
+            label="电话"
+            placeholder="收货人手机号"
+            bind:change="onTelChange"
+        />
+        <picker mode="region" bindchange="onRegionChange" value="{{ region }}">
+            <van-field
+                value="{{ region[0] }}，{{ region[1] }}，{{ region[2] }}"
+                label="地区"
+                placeholder="选择省 / 市 / 区"
+                readonly
+                is-link
+            />
+        </picker>
+        <van-field
+            value="{{ detail }}"
+            label="详细地址"
+            placeholder="街道门牌、楼层房间号等信息"
+            bind:change="onDetailChange"
+        />
+        <van-cell title="设为默认收货地址">
+            <van-switch checked="{{ isDefault }}" bind:change="onDefaultChange" size="24px" />
+        </van-cell>
+    </van-cell-group>
+
+    <view class="btn-group">
+        <van-button type="danger" block round bind:click="onSave">保存</van-button>
+        <van-button wx:if="{{ isEdit }}" type="default" block round custom-style="margin-top: 10px;" bind:click="onDelete">删除</van-button>
+    </view>
+</view>

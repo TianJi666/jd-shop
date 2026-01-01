@@ -1,0 +1,28 @@
+<view class="container">
+  <view class="review-list" wx:if="{{ reviews.length > 0 }}">
+    <block wx:for="{{ reviews }}" wx:key="id">
+      <view class="review-item">
+        <view class="header">
+          <image class="avatar" src="{{ item.userInfo.avatarUrl || 'https://img.yzcdn.cn/vant/cat.jpeg' }}"></image>
+          <view class="info">
+            <view class="nickname">{{ item.userInfo.nickName || '匿名用户' }}</view>
+            <van-rate readonly value="{{ item.score }}" size="12" color="#ffd21e" />
+          </view>
+          <view class="time">{{ item.createTime || '2023-01-01' }}</view>
+        </view>
+        <view class="content">{{ item.content }}</view>
+        <view class="images-box" wx:if="{{ item.images && item.images.length > 0 }}">
+            <block wx:for="{{ item.images }}" wx:key="*this" wx:for-item="img">
+                <image class="review-img" src="{{ img }}" mode="aspectFill" bindtap="previewImage" data-current="{{ img }}" data-urls="{{ item.images }}"></image>
+            </block>
+        </view>
+      </view>
+    </block>
+    <view class="loading-more" wx:if="{{ loading }}">
+      <van-loading size="24px">加载中...</van-loading>
+    </view>
+    <view class="no-more" wx:if="{{ !hasMore && reviews.length > 0 }}">没有更多了</view>
+  </view>
+  
+  <van-empty wx:else description="暂无评价" />
+</view>

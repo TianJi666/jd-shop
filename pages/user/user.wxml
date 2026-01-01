@@ -1,0 +1,77 @@
+<view class="user-container">
+    <view class="header">
+        <view class="user-info" wx:if="{{ token }}">
+            <image mode="widthFix" src="{{ userInfo.avatarUrl }}"></image>
+            <view class="info-right">
+                <text class="nickname">{{ userInfo.nickName }}</text>
+                <text class="user-tag">普通会员</text>
+            </view>
+        </view>
+        <view class="login-btn" wx:else>
+            <button type="primary" bindtap="getUserProfile">立即登录</button>
+        </view>
+    </view>
+
+    <!-- 订单状态栏 -->
+    <view class="order-box">
+        <van-cell title="我的订单" is-link value="全部订单" url="{{ token ? '/pages/order/order?type=all' : '' }}" bind:click="checkLogin" />
+        <van-grid column-num="4" border="{{ false }}">
+            <van-grid-item use-slot url="{{ token ? '/pages/order/order?type=pending' : '' }}" bind:click="checkLogin">
+                <view class="grid-item-content">
+                    <van-icon name="pending-payment" size="28px" color="#333" />
+                    <text class="grid-text">待付款</text>
+                </view>
+            </van-grid-item>
+            <van-grid-item use-slot url="{{ token ? '/pages/order/order?type=shipped' : '' }}" bind:click="checkLogin">
+                <view class="grid-item-content">
+                    <van-icon name="logistics" size="28px" color="#333" />
+                    <text class="grid-text">待收货</text>
+                </view>
+            </van-grid-item>
+            <van-grid-item use-slot url="{{ token ? '/pages/order/order?type=comment' : '' }}" bind:click="checkLogin">
+                <view class="grid-item-content">
+                    <van-icon name="comment-o" size="28px" color="#333" />
+                    <text class="grid-text">待评价</text>
+                </view>
+            </van-grid-item>
+            <van-grid-item use-slot url="{{ token ? '/pages/refund-list/refund-list' : '' }}" bind:click="checkLogin">
+                <view class="grid-item-content">
+                    <van-icon name="after-sale" size="28px" color="#333" />
+                    <text class="grid-text">退款/售后</text>
+                </view>
+            </van-grid-item>
+        </van-grid>
+    </view>
+
+    <!-- 常用工具栏 -->
+    <view class="tools-box">
+        <van-cell-group>
+            <van-cell title="收货地址" icon="location-o" is-link bind:click="onNavigate" data-url="/pages/address/address" />
+            <van-cell title="优惠券" icon="coupon-o" is-link />
+            <van-cell title="我的收藏" icon="star-o" is-link bind:click="onNavigate" data-url="/pages/favorites/favorites" />
+            <van-cell title="关注店铺" icon="shop-o" is-link bind:click="onNavigate" data-url="/pages/favorites/favorites?type=shop" />
+            <van-cell title="联系客服" icon="service-o" is-link />
+            <van-cell title="关于我们" icon="info-o" is-link />
+        </van-cell-group>
+    </view>
+
+    <!-- 登录弹窗 -->
+    <view class="login-mask" wx:if="{{ showLoginModal }}">
+        <view class="login-modal">
+            <view class="modal-title">完善个人信息</view>
+            <view class="avatar-wrapper">
+                <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+                    <image class="avatar-img" src="{{ tempUserInfo.avatarUrl || 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0' }}"></image>
+                </button>
+            </view>
+            <view class="nickname-wrapper">
+                <text class="label">昵称</text>
+                <input type="nickname" class="nickname-input" placeholder="请输入昵称" bind:change="onNicknameChange" value="{{ tempUserInfo.nickName }}"/>
+            </view>
+            <view class="modal-footer">
+                <button class="cancel-btn" bindtap="closeLoginModal">取消</button>
+                <button class="confirm-btn" bindtap="submitUserInfo">确定</button>
+            </view>
+        </view>
+    </view>
+</view>

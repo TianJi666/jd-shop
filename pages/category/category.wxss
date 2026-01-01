@@ -1,0 +1,91 @@
+.category-container {
+    display: flex;
+    height: 100vh;
+    background-color: #f7f8fa;
+    overflow: hidden;
+}
+
+.left-nav {
+    width: 100px; /* Fixed width */
+    flex-shrink: 0;
+    background-color: #f7f8fa;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.left-nav van-sidebar {
+    width: 100%;
+    --sidebar-width: 100px;
+    --sidebar-background-color: #f7f8fa;
+    --sidebar-selected-background-color: #fff;
+    --sidebar-selected-border-color: #fa2c19; /* 改为主题色 */
+    --sidebar-text-color: #666;
+    --sidebar-selected-text-color: #333;
+    --sidebar-selected-font-weight: bold;
+    --sidebar-padding: 16px 12px;
+}
+
+.right-nav {
+    flex: 1;
+    background-color: #fff;
+    padding: 16px;
+    box-sizing: border-box;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.grid-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-content: flex-start; /* 避免高度拉伸 */
+}
+
+.grid-item {
+    width: 33.33%; /* 3列 */
+    padding: 6px; /* 间距 */
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+}
+
+.grid-item-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /*以此保证内容顶部对齐 */
+    padding: 12px 8px;
+    width: 100%;
+    background: #f9f9f9;
+    border-radius: 8px;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.grid-item-content image{
+    width: 56px; /* 稍微调小图片区域 */
+    height: 56px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    /* object-fit 在小程序image组件可能不生效，主要靠 mode="aspectFit" */
+    background-color: #fff;
+    padding: 4px; /* 增加内边距，让Logo不贴边 */
+    box-sizing: border-box;
+    display: block;
+}
+    
+.grid-item-content text{
+    font-size: 12px;
+    color: #333;
+    text-align: center;
+    line-height: 1.4;
+    font-weight: 500;
+    width: 100%;
+    /* 限制显示两行，超出省略 */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    height: 34px; /* 固定高度: line-height(1.4) * font-size(12) * 2 ≈ 33.6 */
+}

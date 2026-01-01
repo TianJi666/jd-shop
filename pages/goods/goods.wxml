@@ -1,0 +1,10 @@
+<view class="goods-container">
+    <van-tabs active="{{ active }}" bind:change="onTabChange" sticky z-index="999">
+        <van-tab title="综合" name="default"></van-tab>
+        <van-tab title="价格升序" name="price-asc"></van-tab>
+        <van-tab title="价格降序" name="price-desc"></van-tab>
+    </van-tabs>
+    <view class="list-wrapper">
+        <goods-list goodsData="{{ goodsData }}"></goods-list>
+    </view>
+</view>

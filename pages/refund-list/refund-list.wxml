@@ -1,0 +1,35 @@
+<view class="container">
+    <view class="list" wx:if="{{ refundList.length > 0 }}">
+        <view class="item" wx:for="{{ refundList }}" wx:key="id" bindtap="goToDetail" data-id="{{ item.orderId }}">
+            <view class="header">
+                <text class="time">申请时间：{{ item.createTimeFormatted }}</text>
+                <text class="status {{ item.status }}">{{ item.statusText }}</text>
+            </view>
+            <view class="content">
+                <block wx:for="{{ item.orderItems }}" wx:key="id" wx:for-item="goods">
+                    <van-card
+                        num="{{ goods.num }}"
+                        price="{{ goods.price }}"
+                        desc="{{ item.reason }}"
+                        title="{{ goods.title }}"
+                        thumb="{{ goods.url || goods.topimage }}"
+                    />
+                </block>
+            </view>
+            <view class="footer">
+                <view class="info">
+                    <text class="type-tag">{{ item.type === 'refund_only' ? '仅退款' : '退货退款' }}</text>
+                    <text>退款金额：</text>
+                    <text class="price">￥{{ item.totalPrice / 100 }}</text>
+                </view>
+                
+                <view class="actions">
+                    <text class="audit-status" wx:if="{{ item.status === 'pending' }}">审核中</text>
+                    <text class="audit-status success" wx:elif="{{ item.status === 'approved' }}">审核通过</text>
+                    <text class="audit-status error" wx:elif="{{ item.status === 'rejected' }}">审核失败</text>
+                </view>
+            </view>
+        </view>
+    </view>
+    <van-empty description="暂无售后记录" wx:else />
+</view>

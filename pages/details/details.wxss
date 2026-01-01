@@ -1,0 +1,308 @@
+page {
+    background-color: #f7f8fa;
+    padding-bottom: 100rpx;
+}
+
+.details {
+    width: 100%;
+}
+
+/* Banner */
+.banner-container {
+    width: 100%;
+    background: #fff;
+    position: relative;
+}
+
+.topimage {
+    width: 100%;
+    height: 750rpx; /* Square aspect ratio usually preferred */
+    display: block;
+}
+
+/* Info Card */
+.info-card {
+    background: #fff;
+    padding: 30rpx 24rpx; /* 增加上下内边距 */
+    margin-bottom: 20rpx;
+    border-radius: 0 0 24rpx 24rpx;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.03); /* 增加轻微阴影 */
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* 改为居中对齐 */
+    margin-bottom: 24rpx; /* 增加间距 */
+}
+
+.current-price {
+    color: #fa2c19;
+    display: flex;
+    align-items: baseline;
+}
+
+.symbol {
+    font-size: 32rpx; /* 增大符号 */
+    font-weight: bold;
+    margin-right: 4rpx;
+}
+
+.num {
+    font-size: 56rpx; /* 增大价格 */
+    font-weight: 800; /* 加粗 */
+    line-height: 1;
+}
+
+.decimal {
+    font-size: 32rpx;
+    font-weight: bold;
+}
+
+.actions {
+    display: flex;
+}
+
+.action-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: 40rpx; /* 增加间距 */
+    color: #666; /* 调整颜色 */
+}
+
+.action-text {
+    font-size: 22rpx; /* 稍微增大 */
+    color: #666;
+    margin-top: 8rpx;
+}
+
+.title-row {
+    margin-bottom: 16rpx;
+    line-height: 1.5; /* 增加行高 */
+}
+
+.tag {
+    background: linear-gradient(90deg, #fa2c19, #ff6b3d); /* 渐变背景 */
+    color: #fff;
+    font-size: 22rpx;
+    padding: 4rpx 12rpx;
+    border-radius: 8rpx;
+    margin-right: 12rpx;
+    vertical-align: middle;
+    font-weight: bold;
+}
+
+.title {
+    font-size: 34rpx; /* 增大标题 */
+    font-weight: 700;
+    color: #222; /* 更深的颜色 */
+    vertical-align: middle;
+    letter-spacing: 1rpx;
+}
+
+.desc-row {
+    font-size: 24rpx;
+    color: #999;
+    line-height: 1.4;
+}
+
+/* Cell Card (Promo & Service) */
+.cell-card {
+    background: #fff;
+    border-radius: 24rpx;
+    margin: 0 24rpx 20rpx;
+    overflow: hidden;
+}
+
+.cell-title-row {
+    display: flex;
+    align-items: center;
+}
+
+.cell-label {
+    font-weight: bold;
+    color: #333;
+    margin-right: 24rpx;
+    font-size: 26rpx;
+    width: 60rpx;
+}
+
+.promo-tags, .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.promo-tag {
+    font-size: 20rpx;
+    color: #fa2c19;
+    border: 1px solid #fa2c19;
+    padding: 0 8rpx;
+    border-radius: 4rpx;
+    margin-right: 10rpx;
+    height: 32rpx;
+    line-height: 30rpx;
+}
+
+.service-item {
+    font-size: 24rpx;
+    color: #666;
+    margin-right: 20rpx;
+    display: flex;
+    align-items: center;
+}
+
+.service-item van-icon {
+    margin-right: 4rpx;
+}
+
+/* Review Card */
+.review-card {
+    background: #fff;
+    border-radius: 24rpx;
+    margin: 0 24rpx 20rpx;
+    padding: 24rpx;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20rpx;
+}
+
+.header-title {
+    font-size: 30rpx;
+    font-weight: bold;
+    color: #333;
+}
+
+.header-more {
+    font-size: 24rpx;
+    color: #999;
+    display: flex;
+    align-items: center;
+}
+
+.review-preview {
+    background: #f9f9f9;
+    padding: 20rpx;
+    border-radius: 12rpx;
+}
+
+.review-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12rpx;
+}
+
+.avatar {
+    width: 40rpx;
+    height: 40rpx;
+    border-radius: 50%;
+    margin-right: 12rpx;
+}
+
+.nickname {
+    font-size: 24rpx;
+    color: #666;
+    margin-right: 12rpx;
+}
+
+.review-content.single-line {
+    font-size: 26rpx;
+    color: #333;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.no-review {
+    text-align: center;
+    color: #999;
+    font-size: 24rpx;
+    padding: 20rpx 0;
+}
+
+/* Shop Card */
+.shop-card {
+    background: #fff;
+    border-radius: 24rpx;
+    margin: 0 24rpx 20rpx;
+    padding: 24rpx;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.shop-info {
+    display: flex;
+    align-items: center;
+}
+
+.shop-logo {
+    width: 90rpx;
+    height: 90rpx;
+    border-radius: 12rpx;
+    border: 1px solid #f0f0f0;
+    margin-right: 20rpx;
+}
+
+.shop-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.shop-name {
+    font-size: 30rpx;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 8rpx;
+}
+
+.shop-tag {
+    background: #fa2c19;
+    color: #fff;
+    font-size: 18rpx;
+    padding: 0 6rpx;
+    border-radius: 4rpx;
+    vertical-align: middle;
+    margin-left: 8rpx;
+}
+
+.shop-desc {
+    font-size: 22rpx;
+    color: #999;
+}
+
+/* Detail Content */
+.detail-card {
+    background: #fff;
+    margin-top: 20rpx;
+    padding-bottom: 40rpx;
+}
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30rpx 0;
+}
+
+.detail-header text {
+    font-size: 26rpx;
+    color: #999;
+    margin: 0 20rpx;
+}
+
+.line {
+    width: 60rpx;
+    height: 1px;
+    background: #eee;
+}
+
+.detail-content image {
+    width: 100%;
+    display: block;
+}
