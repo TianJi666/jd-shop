@@ -43,7 +43,7 @@
 ## 📂 目录结构
 
 ```text
-mp-shop/
+jd-shop/
 ├── api/                # 小程序端接口封装
 ├── components/         # 自定义组件 (goods-list, swiper)
 ├── images/             # 小程序静态图片资源
@@ -94,7 +94,7 @@ node index.js
 
 ### 2. 配置小程序
 
-1.  打开 **微信开发者工具**，导入项目根目录 `mp-shop`。
+1.  打开 **微信开发者工具**，导入项目根目录 `jd-shop`。
 2.  修改接口地址：打开 `api/base.js`，将 `baseUrl` 修改为你电脑的局域网 IP 地址（方便真机调试）。
     ```javascript
     // api/base.js
